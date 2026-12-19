@@ -624,7 +624,7 @@ function Processo() {
                 {!last && (
                   <span
                     aria-hidden="true"
-                    className="step-line absolute top-12 bottom-0 left-[1.375rem] w-px lg:top-7 lg:right-[-2rem] lg:bottom-auto lg:left-[4.5rem] lg:h-px lg:w-auto"
+                    className="step-line absolute top-11 bottom-0 left-[calc(1.375rem-1px)] w-0.5 lg:top-[calc(1.75rem-1px)] lg:right-[-2rem] lg:bottom-auto lg:left-14 lg:h-0.5 lg:w-auto"
                   />
                 )}
                 <span className="relative grid size-11 shrink-0 place-items-center rounded-full bg-violet/15 text-violet-light ring-1 ring-violet/40 lg:size-14">

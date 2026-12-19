@@ -1,23 +1,40 @@
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import { fileURLToPath, URL } from "node:url";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  base: '/',
+  base: "/",
   plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
   build: {
-    // O antd sozinho passa de 500 kB minificado (≈180 kB gzip); o aviso padrão não ajuda aqui.
     chunkSizeWarningLimit: 600,
     rolldownOptions: {
       output: {
-        // Bibliotecas em arquivos separados: carregam em paralelo e ficam em cache entre deploys.
         codeSplitting: {
           groups: [
-            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 2 },
-            { name: 'antd', test: /node_modules[\\/](antd|@ant-design|@rc-component|stylis|@emotion)[\\/]/, priority: 1 },
+            {
+              name: "react",
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 2,
+            },
+            {
+              name: "antd",
+              test: /node_modules[\\/](antd|@ant-design|@rc-component|stylis|@emotion)[\\/]/,
+              priority: 1,
+            },
           ],
         },
       },
     },
   },
-})
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    css: false,
+  },
+});

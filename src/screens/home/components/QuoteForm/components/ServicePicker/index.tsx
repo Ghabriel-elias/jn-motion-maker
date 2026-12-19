@@ -1,10 +1,10 @@
-import { Check, Clapperboard, Ellipsis, Scissors, Smartphone } from "lucide-react";
+import { Check, Clapperboard, Ellipsis, Images, Scissors, Smartphone } from "lucide-react";
 
 import { SERVICE_OPTIONS } from "@/constants";
 import { cn } from "@/utils/classNames";
 import { styles } from "./style";
 
-const SERVICE_ICONS = [Smartphone, Clapperboard, Scissors, Ellipsis];
+const SERVICE_ICONS = [Smartphone, Clapperboard, Scissors, Images, Ellipsis];
 
 type ServicePickerProps = {
   value?: string;

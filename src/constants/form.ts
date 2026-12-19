@@ -2,6 +2,7 @@ export const SERVICE_OPTIONS = [
   { value: "Storymaker", label: "Storymaker" },
   { value: "Videomaker mobile", label: "Videomaker" },
   { value: "Edição de conteúdo", label: "Edição" },
+  { value: "Portfólio", label: "Portfólio" },
   { value: "Ainda não sei", label: "Não sei" },
 ];
 

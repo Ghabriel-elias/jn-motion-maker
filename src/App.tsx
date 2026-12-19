@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Cake, Camera, Check, ChevronDown, Clapperboard, Dumbbell,
-  Film, GraduationCap, HandHeart, Heart, MapPin, Menu, Music, Play, Rocket, Smartphone, Sparkles, User, Video, Volume2, X,
+  CalendarCheck, GraduationCap, HandHeart, Heart, MapPin, Menu, MessageCircle, Music, Play, Rocket, Scissors, Smartphone, Sparkles, User, Video, Volume2, X,
 } from 'lucide-react'
 import { Button, Collapse, ConfigProvider, Drawer, FloatButton, Modal } from 'antd'
 import {
@@ -599,26 +599,12 @@ function Ocasioes() {
   )
 }
 
-/* ---------------- Como funciona (linha do tempo de edição) ---------------- */
+/* ---------------- Como funciona ---------------- */
 
-const WAVE = Array.from({ length: 110 }, (_, i) => 0.22 + Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21)) * 0.78)
-const CLIP_BG = [
-  'from-[#2c1d52] to-[#3b2670]',
-  'from-[#35206a] to-[#462c8c]',
-  'from-[#3f2385] to-[#5532ad]',
-  'from-[#4a28a0] to-[#6339cc]',
-]
-
-function TrackLabel({ icon: Icon, children }: { icon: typeof Film; children: string }) {
-  return (
-    <span className="hidden w-16 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl bg-white/[.04] text-[11px] font-semibold text-paper/50 ring-1 ring-white/6 lg:flex" aria-hidden="true">
-      <Icon className="size-4" /> {children}
-    </span>
-  )
-}
+const STEP_ICONS = [MessageCircle, CalendarCheck, Video, Scissors]
 
 function Processo() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.25)
+  const [ref, inView] = useInView<HTMLOListElement>(0.2)
   return (
     <section id="processo" className="relative bg-night py-16 sm:py-32">
       <div className="container-x">
@@ -628,82 +614,33 @@ function Processo() {
           sub="Tudo combinado pelo WhatsApp, para o seu conteúdo sair do jeito que você imaginou."
         />
 
-        <div
-          ref={ref}
-          data-in={inView ? '' : undefined}
-          className="timeline relative mt-9 overflow-hidden rounded-[1.4rem] sm:mt-14 sm:rounded-[1.8rem] bg-night-2 ring-1 ring-white/8"
-        >
-          {/* Barra do editor */}
-          <div className="flex items-center justify-between gap-4 border-b border-white/6 px-5 py-3.5 sm:px-6" aria-hidden="true">
-            <span className="flex items-center gap-3">
-              <span className="flex gap-1.5">
-                <span className="size-2.5 rounded-full bg-rec/80" />
-                <span className="size-2.5 rounded-full bg-[#f5c451]/80" />
-                <span className="size-2.5 rounded-full bg-[#3ddc84]/80" />
-              </span>
-              <span className="text-[13px] font-semibold text-paper/60">Projeto · o seu evento</span>
-            </span>
-            <span className="flex items-center gap-3 text-[12px] text-paper/45">
-              <span className="hidden rounded-md bg-white/6 px-2 py-0.5 sm:inline">Vertical 9:16</span>
-              <span className="font-mono text-paper/70 tabular-nums">00:01:00</span>
-            </span>
-          </div>
-
-          <div className="relative p-3 sm:p-6">
-            {/* Régua de tempo */}
-            <div className="mb-3 hidden pl-[4.75rem] lg:block" aria-hidden="true">
-              <div className="flex justify-between font-mono text-[11px] text-paper/35">
-                {['0:00', '0:15', '0:30', '0:45', '1:00'].map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-              <div className="mt-1.5 h-2 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,.2)_0_1px,transparent_1px_12px)]" />
-            </div>
-
-            {/* Trilha de vídeo */}
-            <div className="flex gap-3">
-              <TrackLabel icon={Film}>Vídeo</TrackLabel>
-              <ol className="grid flex-1 gap-2.5 lg:grid-cols-4 lg:gap-1.5">
-                {STEPS.map((s, i) => (
-                  <li
-                    key={s.title}
-                    className={`clip relative flex flex-col overflow-hidden rounded-2xl bg-gradient-to-b ${CLIP_BG[i]} ring-1 ring-violet-light/25`}
-                    style={{ '--i': i } as CSSProperties}
-                  >
-                    {/* Quadros do vídeo, como no editor */}
-                    <img src={foto(`etapa-${i + 1}`)} alt="" loading="lazy" className="h-11 w-full object-cover object-left opacity-85 sm:h-[4.5rem]" />
-                    <span className="absolute inset-y-0 left-0 w-1 bg-violet-light/70" aria-hidden="true" />
-                    <span className="absolute inset-y-0 right-0 w-1 bg-violet-light/70" aria-hidden="true" />
-                    <div className="flex flex-1 flex-col px-4 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5">
-                      <span className="flex items-baseline gap-3">
-                        <span className="script text-[1.6rem] leading-none text-violet-light sm:text-[2.1rem]">0{i + 1}</span>
-                        <h3 className="text-[1.1rem] leading-tight tracking-tight text-white sm:text-[1.35rem]">{s.title}</h3>
-                      </span>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-paper/75 sm:mt-2.5 sm:text-[14.5px]">{s.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {/* Trilha de áudio */}
-            <div className="mt-3 flex gap-3" aria-hidden="true">
-              <TrackLabel icon={Music}>Áudio</TrackLabel>
-              <div className="flex h-10 flex-1 items-center gap-[3px] overflow-hidden rounded-xl sm:h-14 bg-[#1f6b52]/20 px-3 ring-1 ring-[#3ddc84]/15">
-                {WAVE.map((h, i) => (
-                  <span key={i} className="wave w-full min-w-[2px] rounded-full bg-[#3ddc84]/65" style={{ height: `${h * 100}%`, '--w': i } as CSSProperties} />
-                ))}
-              </div>
-            </div>
-
-            {/* Agulha */}
-            <div className="pointer-events-none absolute top-4 right-6 bottom-6 left-[6.25rem] hidden lg:block" aria-hidden="true">
-              <div className="playhead absolute inset-y-0 w-0.5 -translate-x-1/2 bg-rec shadow-[0_0_12px_rgba(255,61,87,.7)]">
-                <span className="absolute -top-1 left-1/2 h-4 w-3.5 -translate-x-1/2 rounded-b-[4px] bg-rec" />
-              </div>
-            </div>
-          </div>
-        </div>
+        <ol ref={ref} data-in={inView ? '' : undefined} className="steps mt-10 grid gap-0 sm:mt-16 lg:grid-cols-4 lg:gap-8">
+          {STEPS.map((s, i) => {
+            const Icon = STEP_ICONS[i]
+            const last = i === STEPS.length - 1
+            return (
+              <li key={s.title} className="step relative flex gap-4 pb-7 last:pb-0 lg:block lg:pb-0" style={{ '--i': i } as CSSProperties}>
+                {/* Linha até a próxima etapa */}
+                {!last && (
+                  <span
+                    aria-hidden="true"
+                    className="step-line absolute top-12 bottom-0 left-[1.375rem] w-px lg:top-7 lg:right-[-2rem] lg:bottom-auto lg:left-[4.5rem] lg:h-px lg:w-auto"
+                  />
+                )}
+                <span className="relative grid size-11 shrink-0 place-items-center rounded-full bg-violet/15 text-violet-light ring-1 ring-violet/40 lg:size-14">
+                  <Icon className="size-5 lg:size-6" aria-hidden="true" />
+                  <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-violet text-[10px] font-bold text-white lg:size-6 lg:text-[11px]">
+                    {i + 1}
+                  </span>
+                </span>
+                <div className="pt-1.5 lg:pt-6">
+                  <h3 className="text-[1.15rem] leading-tight tracking-tight text-white sm:text-[1.4rem]">{s.title}</h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-paper/65 sm:mt-2.5 sm:text-[15px]">{s.text}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
       </div>
     </section>
   )

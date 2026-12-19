@@ -114,13 +114,16 @@
 .marquee-reverse { animation-direction: reverse; }
 .text-outline { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
 
-/* ---------- Linha do tempo (Como funciona) ---------- */
-.timeline .clip { opacity: 0; transform: translateY(14px) scaleX(.6); transform-origin: left center; transition: opacity .6s var(--ease-out-soft) calc(var(--i) * 0.45s + .2s), transform .7s var(--ease-out-soft) calc(var(--i) * 0.45s + .2s); }
-.timeline[data-in] .clip { opacity: 1; transform: none; }
-.timeline .playhead { left: 0; transition: left 2.4s cubic-bezier(.5, 0, .3, 1) .2s; }
-.timeline[data-in] .playhead { left: 100%; }
-.timeline .wave { transform: scaleY(.15); transform-origin: center; transition: transform .5s var(--ease-out-soft) calc(var(--w) * 18ms + .3s); }
-.timeline[data-in] .wave { transform: scaleY(1); }
+/* ---------- Etapas (Como funciona) ---------- */
+.step { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease-out-soft) calc(var(--i) * .18s), transform .7s var(--ease-out-soft) calc(var(--i) * .18s); }
+.steps[data-in] .step { opacity: 1; transform: none; }
+/* Linha: base apagada + traço roxo que "desenha" até a próxima etapa */
+.step-line { background: rgba(255, 255, 255, .1); overflow: hidden; }
+.step-line::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--color-violet), var(--color-violet-light)); transform: scaleY(0); transform-origin: top; transition: transform .8s cubic-bezier(.6, 0, .3, 1) calc(var(--i) * .18s + .35s); }
+.steps[data-in] .step-line::after { transform: none; }
+@media (width >= 64rem) {
+  .step-line::after { background: linear-gradient(90deg, var(--color-violet), var(--color-violet-light)); transform: scaleX(0); transform-origin: left; }
+}
 
 /* ---------- Filme (moldura da foto da Jhennifer) ---------- */
 .film-holes {
@@ -138,8 +141,8 @@
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .fade-up, .pulse-ring, .float-a, .float-b, .rec-blink, .marquee { animation: none; }
-  .timeline .clip, .timeline .wave { opacity: 1; transform: none; transition: none; }
-  .timeline .playhead { transition: none; }
+  .step { opacity: 1; transform: none; transition: none; }
+  .step-line::after { transform: none !important; transition: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
 

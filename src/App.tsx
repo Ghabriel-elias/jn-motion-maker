@@ -327,9 +327,9 @@ function Servicos() {
           </Reveal>
         </div>
 
-        <div className="no-scrollbar mt-9 flex snap-x snap-mandatory gap-3 overflow-x-auto [margin-inline:calc(50%-50vw)] [scroll-padding-inline:1.25rem] px-5 pb-2 sm:mx-0 sm:mt-14 sm:px-0 md:grid md:snap-none md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
+        <Reveal className="no-scrollbar mt-9 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain [margin-inline:calc(50%-50vw)] [scroll-padding-inline:1.25rem] px-5 pb-2 sm:mx-0 sm:mt-14 sm:px-0 md:grid md:snap-none md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
           {SERVICES.map((s, i) => (
-            <Reveal key={s.id} delay={(i + 1) as 1 | 2 | 3} className="h-full w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
+            <div key={s.id} className="h-full w-[82%] shrink-0 snap-start sm:w-[60%] md:w-auto">
               <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-night-2 ring-1 ring-white/8 transition duration-500 sm:rounded-[2rem] hover:-translate-y-1.5 hover:ring-violet/60 hover:shadow-[0_30px_80px_-30px_rgba(140,82,255,.6)]">
                 <div className="relative aspect-[16/10] overflow-hidden md:aspect-[4/4.2]">
                   <img src={foto(s.img)} alt="" loading="lazy" className="size-full object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.06]" />
@@ -360,9 +360,9 @@ function Servicos() {
                   </ul>
                 </div>
               </article>
-            </Reveal>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -488,7 +488,7 @@ function Reels({ onPlay }: { onPlay: (r: Reel) => void }) {
         <ul
           ref={rail}
           onScroll={update}
-          className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-3 sm:mt-12 sm:gap-4 overflow-x-auto [margin-inline:calc(50%-50vw)] [scroll-padding-inline:max(1.25rem,calc(50vw-40rem+2rem))] px-[max(1.25rem,calc(50vw-40rem+2rem))] pt-2 pb-6 sm:[scroll-padding-inline:max(2rem,calc(50vw-40rem+2rem))] sm:px-[max(2rem,calc(50vw-40rem+2rem))]"
+          className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-3 sm:mt-12 sm:gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain [margin-inline:calc(50%-50vw)] [scroll-padding-inline:max(1.25rem,calc(50vw-40rem+2rem))] px-[max(1.25rem,calc(50vw-40rem+2rem))] pt-2 pb-6 sm:[scroll-padding-inline:max(2rem,calc(50vw-40rem+2rem))] sm:px-[max(2rem,calc(50vw-40rem+2rem))]"
         >
           {REELS.map((r) => (
             <li key={r.id} className="w-[10.5rem] shrink-0 snap-start sm:w-[16rem]">

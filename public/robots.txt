@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jnmotionmaker.vercel.app/sitemap.xml

@@ -28,20 +28,20 @@ function ServicePicker({ value, onChange }: { value?: string; onChange?: (v: str
             aria-checked={active}
             title={o}
             onClick={() => onChange?.(o)}
-            className={`group relative flex min-h-[50px] items-center gap-2.5 rounded-xl border py-2 pr-4 pl-2 text-left transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet ${
+            className={`group relative flex min-h-[44px] items-center gap-2 rounded-xl border py-1.5 pr-3 pl-1.5 sm:min-h-[50px] sm:gap-2.5 sm:py-2 sm:pr-4 sm:pl-2 text-left transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet ${
               active
                 ? 'border-violet bg-violet/10 shadow-[0_0_0_3px_rgba(140,82,255,.16)]'
                 : 'border-[#ddd5ee] bg-white hover:-translate-y-0.5 hover:border-violet hover:bg-violet/[.04] hover:shadow-[0_10px_24px_-12px_rgba(106,53,224,.45)]'
             }`}
           >
             <span
-              className={`grid size-8 shrink-0 place-items-center rounded-lg transition ${
+              className={`grid size-7 shrink-0 place-items-center rounded-lg transition sm:size-8 ${
                 active ? 'bg-violet text-white' : 'bg-paper-2 text-violet-dark group-hover:bg-violet group-hover:text-white'
               }`}
             >
               <Icon className="size-4" aria-hidden="true" />
             </span>
-            <span className={`text-[14px] leading-tight font-semibold sm:text-[15px] ${active ? 'text-night' : 'text-night/75 group-hover:text-night'}`}>
+            <span className={`text-[13.5px] leading-tight font-semibold sm:text-[15px] ${active ? 'text-night' : 'text-night/75 group-hover:text-night'}`}>
               {SERVICE_LABELS[i] ?? o}
             </span>
             {active && (
@@ -77,15 +77,15 @@ export default function Orcamento() {
   }
 
   return (
-    <section id="orcamento" className="relative bg-night py-16 sm:py-20 lg:scroll-mt-[-80px]">
+    <section id="orcamento" className="relative bg-night py-10 sm:py-20 lg:scroll-mt-[-80px]">
       <div className="container-x relative">
         <Reveal>
           <div className="grid overflow-hidden rounded-[1.75rem] bg-white shadow-[0_40px_100px_-30px_rgba(140,82,255,.45)] ring-1 ring-white/10 lg:grid-cols-[.72fr_1.28fr]">
             {/* Painel roxo */}
-            <div className="film-grain relative overflow-hidden bg-[radial-gradient(130%_150%_at_0%_0%,#8c52ff_0%,#4b2a99_50%,#1a0f3a_100%)] px-6 py-6 text-white sm:px-9 lg:py-8">
+            <div className="film-grain relative overflow-hidden bg-[radial-gradient(130%_150%_at_0%_0%,#8c52ff_0%,#4b2a99_50%,#1a0f3a_100%)] px-5 py-4 text-white sm:px-9 lg:py-8">
               <span aria-hidden="true" className="pointer-events-none absolute -right-12 -bottom-16 size-60 rounded-full bg-[#b994ff]/30 blur-3xl" />
               <div className="relative flex h-full flex-col">
-                <h2 className="text-[2.4rem] leading-[1] sm:text-[2.9rem]">
+                <h2 className="text-[1.75rem] leading-[1] sm:text-[2.9rem]">
                   Pedir <span className="script font-normal text-lilac">Orçamento</span>
                 </h2>
                 <ul className="mt-7 space-y-3 max-lg:hidden">
@@ -116,7 +116,7 @@ export default function Orcamento() {
               onFinish={submit}
               scrollToFirstError={{ behavior: 'smooth', block: 'center' }}
               aria-label="Formulário de orçamento pelo WhatsApp"
-              className="px-4 pt-6 pb-5 sm:px-8 [&_.ant-form-item-label>label]:h-auto!"
+              className="px-4 pt-5 pb-4 sm:px-8 sm:pt-6 sm:pb-5 [&_.ant-form-item-label>label]:h-auto!"
             >
               <Form.Item name="servico" label={<FieldLabel n={1}>O que você precisa?</FieldLabel>} rules={[{ required: true, message: 'Escolha um serviço.' }]}>
                 <ServicePicker />

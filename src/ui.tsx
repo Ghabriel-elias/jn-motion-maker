@@ -113,8 +113,8 @@ export function SectionHeading({
         </span>
         {kicker}
       </p>
-      <h2 className={`mt-4 text-[2.3rem] leading-[1.02] sm:text-[3.4rem] ${light ? 'text-night' : 'text-white'}`}>{title}</h2>
-      {sub && <p className={`mt-5 text-base leading-relaxed sm:text-lg ${light ? 'text-night/70' : 'text-paper/65'}`}>{sub}</p>}
+      <h2 className={`mt-3 text-[1.85rem] leading-[1.04] sm:mt-4 sm:text-[3.4rem] ${light ? 'text-night' : 'text-white'}`}>{title}</h2>
+      {sub && <p className={`mt-3.5 text-[15px] leading-relaxed sm:mt-5 sm:text-lg ${light ? 'text-night/70' : 'text-paper/65'}`}>{sub}</p>}
     </Reveal>
   )
 }

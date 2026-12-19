@@ -97,10 +97,10 @@ export const OCASIOES = [
 /* ---------- como funciona ---------- */
 
 export const STEPS = [
-  { title: 'Briefing', text: 'Você chama no WhatsApp e conta a data, o local e o tipo de evento ou conteúdo.' },
-  { title: 'Roteiro', text: 'Alinhamos os momentos que não podem faltar e o formato: stories, reels ou os dois.' },
-  { title: 'Gravação', text: 'No dia, eu registro tudo pelo celular e, como storymaker, posto em tempo real.' },
-  { title: 'Edição e entrega', text: 'Cortes, trilha e cor para entregar vídeos prontos para postar.' },
+  { title: 'Conversa', text: 'Você me chama no WhatsApp e conta a data, o local e o tipo de evento ou de conteúdo.' },
+  { title: 'Planejamento', text: 'Combinamos os momentos que não podem faltar e o formato: cobertura ao vivo, vídeos curtos ou os dois.' },
+  { title: 'Gravação', text: 'No dia, eu registro tudo pelo celular e publico a cobertura nas redes em tempo real.' },
+  { title: 'Edição e entrega', text: 'Cortes, trilha sonora e cor para entregar vídeos prontos para publicar.' },
 ]
 
 /* ---------- formulário ---------- */
